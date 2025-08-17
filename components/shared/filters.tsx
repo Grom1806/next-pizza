@@ -138,8 +138,9 @@ export const Filters: React.FC<FiltersProps> = ({ className }) => {
 						text: 'Томаты',
 						value: '6',
 					},
-				]}
-			/>
+				]} searchInputPlaceholder={''} onChange={function (values: string[]): void {
+					throw new Error('Function not implemented.')
+				} }			/>
 		</div>
 	)
 }

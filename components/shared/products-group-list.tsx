@@ -6,9 +6,16 @@ import { ProductCard } from './product-card'
 import { Title } from './title'
 import { useCategoryStore } from '@/store/category'
 
+interface Product {
+	id: number
+	name: string
+	imageUrl: string
+	items: { price: number }[]
+}
+
 interface ProductsGroupListProps {
 	title: string
-	items: any[]
+	items: Product[]
 	listClassName?: string
 	categoryId: number
 	className?: string
@@ -22,7 +29,7 @@ export const ProductsGroupList: React.FC<ProductsGroupListProps> = ({
 	listClassName,
 }) => {
 	const setActiveCategoryId = useCategoryStore(state => state.setActiveId)
-	const intersectionRef = React.useRef(null)
+	const intersectionRef = React.useRef<HTMLDivElement>(null!)
 	const intersection = useIntersection(intersectionRef, {
 		threshold: 0.4,
 	})
