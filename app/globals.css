@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --radius-md: 18px;
+
+  --color-background: hsl(0, 0%, 100%);
+
+  --color-foreground: hsl(20, 14.3%, 4.1%);
+  --color-card: hsl(0, 0%, 100%);
+  --color-card-foreground: hsl(20, 14.3%, 4.1%);
+
+  --color-popover: hsl(0, 0%, 100%);
+  --color-popover-foreground: hsl(20, 14.3%, 4.1%);
+
+  --color-primary: hsl(22, 100%, 50%);
+  --color-primary-foreground: hsl(60, 9.1%, 97.8%);
+
+  --color-secondary: hsl(32, 100%, 98%);
+  --color-secondary-foreground: hsl(24, 9.8%, 10%);
+
+  --color-muted: hsl(60, 4.8%, 95.9%);
+  --color-muted-foreground: hsl(25, 5.3%, 44.7%);
+
+  --color-accent: hsl(60, 4.8%, 95.9%);
+  --color-accent-foreground: hsl(24, 9.8%, 10%);
+
+  --color-destructive: hsl(0, 84.2%, 60.2%);
+  --color-destructive-foreground: hsl(60, 9.1%, 97.8%);
+
+  --color-border: hsl(20, 5.9%, 90%);
+  --color-input: hsl(0, 0%, 90%);
+  --color-ring: hsl(24.6, 95%, 53.1%);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Остальной твой CSS без изменений */
+html {
+  scroll-behavior: smooth;
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    font-family: var(--font-nunito), sans-serif;
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollbar::-webkit-scrollbar-track {
+  border-radius: 6px;
+  background: #fff;
+}
+.scrollbar::-webkit-scrollbar-thumb {
+  background: #dbdadd;
+  border-radius: 6px;
+}
+.scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #dbdadd;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+#nprogress .bar {
+  @apply !bg-primary;
+}
+#nprogress .peg {
+  @apply !shadow-md !shadow-primary;
+}
+#nprogress .spinner-icon {
+  @apply !border-t-primary !border-l-primary;
+}
+
+button{
+  cursor: pointer !important;
 }
